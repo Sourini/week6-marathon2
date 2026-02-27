@@ -11,9 +11,16 @@ const jobSchema = new mongoose.Schema({
     description: { type: String, required: true },
     contactEmail: { type: String, required: true },
     contactPhone: { type: String, required: true }
-  }
-});
-
+    },
+    user_id: {
+      type: mongoose.Schema.Types.ObjectId,
+      required: true,
+      ref: "User",
+    },
+  },
+  { timestamps: true }
+);
+ 
 // Ensure virtual fields are serialized
 jobSchema.set('toJSON', {
   virtuals: true,
@@ -29,3 +36,4 @@ const Job = mongoose.model('Job', jobSchema);
 
 module.exports = Job;
 
+ 
